@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="桜タイマー">
+<title>桜タイマー｜社労士試験対策</title>
+
+<!-- apple-touch-icon: SVGをBase64でインライン埋め込み -->
+
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjZmZlOGYwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTAsODUpIj48ZWxsaXBzZSBjeD0iMCIgY3k9Ii0zMiIgcng9IjE4IiByeT0iMjgiIGZpbGw9IiNmZjg1YTEiIG9wYWNpdHk9Ii45IiB0cmFuc2Zvcm09InJvdGF0ZSgwKSIvPjxlbGxpcHNlIGN4PSIwIiBjeT0iLTMyIiByeD0iMTgiIHJ5PSIyOCIgZmlsbD0iI2ZmNjg5MCIgb3BhY2l0eT0iLjkiIHRyYW5zZm9ybT0icm90YXRlKDcyKSIvPjxlbGxpcHNlIGN4PSIwIiBjeT0iLTMyIiByeD0iMTgiIHJ5PSIyOCIgZmlsbD0iI2ZmODVhMSIgb3BhY2l0eT0iLjkiIHRyYW5zZm9ybT0icm90YXRlKDE0NCkiLz48ZWxsaXBzZSBjeD0iMCIgY3k9Ii0zMiIgcng9IjE4IiByeT0iMjgiIGZpbGw9IiNmZjY4OTAiIG9wYWNpdHk9Ii45IiB0cmFuc2Zvcm09InJvdGF0ZSgyMTYpIi8+PGVsbGlwc2UgY3g9IjAiIGN5PSItMzIiIHJ4PSIxOCIgcnk9IjI4IiBmaWxsPSIjZmY4NWExIiBvcGFjaXR5PSIuOSIgdHJhbnNmb3JtPSJyb3RhdGUoMjg4KSIvPjxjaXJjbGUgcj0iMTQiIGZpbGw9IiNmZmQwZTgiLz48Y2lyY2xlIHI9IjYiIGZpbGw9IiNmZmE4YzgiLz48L2c+PHRleHQgeD0iOTAiIHk9IjE1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjYzAzMDRmIj7mnKrlgrE8L3RleHQ+PC9zdmc+">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;700;900&family=Josefin+Sans:wght@100;300;600&display=swap');
+
+/* ===== テーマ変数 ===== */
+:root {
+  --h1: #ff85a1; --h2: #e8446a; --h3: #c0304f;
+  --bg: #fff0f5; --bg2: #fff8fb; --card: #ffffff;
+  --light: #ffd6e7; --mid: #ffb3cc;
+  --text: #5a2a3a; --sub: #9e6070;
+  --shadow: rgba(200,80,120,0.18);
+  --ring1: #ffb3cc; --ring2: #e8446a;
+  --btn-grad: linear-gradient(135deg,#ff85a1,#e8446a);
+  --btn-shadow: rgba(232,68,106,0.4);
+  --urgent: #e8446a;
+  --petal-color: #ff85a1;
+}
+[data-theme="green"] {
+  --h1: #81c784; --h2: #388e3c; --h3: #1b5e20;
+  --bg: #f1f8f1; --bg2: #f8fbf8; --card: #ffffff;
+  --light: #c8e6c9; --mid: #a5d6a7;
+  --text: #1b3a1e; --sub: #5a7a5c;
+  --shadow: rgba(56,142,60,0.15);
+  --ring1: #a5d6a7; --ring2: #388e3c;
+  --btn-grad: linear-gradient(135deg,#81c784,#388e3c);
+  --btn-shadow: rgba(56,142,60,0.38);
+  --urgent: #e53935; --petal-color: #81c784;
+}
+[data-theme="blue"] {
+  --h1: #64b5f6; --h2: #1976d2; --h3: #0d47a1;
+  --bg: #f0f6ff; --bg2: #f8fbff; --card: #ffffff;
+  --light: #bbdefb; --mid: #90caf9;
+  --text: #0d2a4a; --sub: #4a6a8a;
+  --shadow: rgba(25,118,210,0.15);
+  --ring1: #90caf9; --ring2: #1976d2;
+  --btn-grad: linear-gradient(135deg,#64b5f6,#1976d2);
+  --btn-shadow: rgba(25,118,210,0.38);
+  --urgent: #e53935; --petal-color: #64b5f6;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html, body {
+  font-family: 'Zen Kaku Gothic New', 'Noto Serif JP', sans-serif;
+  background: var(--bg);
+  min-height: 100vh; min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ===== 背景 ===== */
+#bgCanvas {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  width:100%; height:100%;
+}
+
+/* ===== スクリーン制御 ===== */
+.screen { display:none; position:relative; z-index:1; }
+.screen.active { display:block; }
+
+/* ===== ナビゲーション ===== */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+  background: var(--card);
+  border-top: 1px solid var(--light);
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  box-shadow: 0 -4px 20px var(--shadow);
+}
+.nav-btn {
+  flex: 1; padding: 10px 4px 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  border: none; background: transparent; cursor: pointer;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 10px; color: var(--sub); transition: color 0.2s;
+}
+.nav-btn .icon { font-size: 22px; line-height: 1; }
+.nav-btn.active { color: var(--h2); }
+.nav-btn.active .icon { filter: drop-shadow(0 0 4px var(--h1)); }
+
+/* ===== ページ共通 ===== */
+.page-wrap {
+  padding: 0 0 90px;
+  min-height: 100vh; min-height: 100dvh;
+}
+
+/* ===== タイマー画面 ===== */
+.timer-header {
+  padding: calc(env(safe-area-inset-top,0px) + 20px) 20px 0;
+  text-align: center;
+}
+.timer-header .eyebrow {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 10px; font-weight: 300;
+  letter-spacing: 0.4em; color: var(--h1);
+  text-transform: uppercase; margin-bottom: 4px;
+}
+.timer-header h1 {
+  font-size: 20px; font-weight: 700;
+  color: var(--text); letter-spacing: 0.1em;
+}
+
+/* 統計バー */
+.stat-bar {
+  margin: 14px 16px 0;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.stat-box {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--light);
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.stat-box .s-label {
+  font-size: 10px; font-weight: 300;
+  font-family: 'Josefin Sans', sans-serif;
+  letter-spacing: 0.25em; color: var(--sub);
+  text-transform: uppercase; margin-bottom: 2px;
+}
+.stat-box .s-value {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 32px; font-weight: 600;
+  color: var(--h2); line-height: 1;
+}
+.stat-box .s-unit {
+  font-size: 12px; color: var(--sub);
+  font-weight: 300; margin-left: 2px;
+}
+
+/* タイマーカード */
+.timer-card {
+  margin: 14px 16px 0;
+  background: var(--card);
+  border-radius: 28px;
+  padding: 22px 20px 20px;
+  border: 1px solid var(--light);
+  box-shadow: 0 6px 28px var(--shadow);
+  position: relative;
+}
+
+/* リング */
+.ring-wrap {
+  display: flex; justify-content: center;
+  position: relative; margin-bottom: 6px;
+}
+.ring-wrap svg {
+  transform: rotate(-90deg);
+  width: 200px; height: 200px;
+}
+.ring-bg { fill:none; stroke:var(--light); stroke-width:9; }
+.ring-fill {
+  fill:none; stroke-width:9; stroke-linecap:round;
+  stroke-dasharray: 565.5; stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.6s cubic-bezier(.4,0,.2,1);
+  stroke: url(#rg);
+}
+.ring-center {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+}
+#timerNum {
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300; font-size: 68px;
+  color: var(--text); line-height: 1;
+  transition: color 0.3s;
+  letter-spacing: -0.02em;
+}
+#timerNum.urgent {
+  color: var(--urgent);
+  animation: jolt 0.35s ease-in-out infinite;
+}
+@keyframes jolt {
+  0%,100% { transform:translateX(0) scale(1); }
+  25% { transform:translateX(-5px) scale(1.02); }
+  75% { transform:translateX(5px) scale(1.02); }
+}
+.ring-sub {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 11px; font-weight: 100;
+  letter-spacing: 0.3em; color: var(--sub);
+  margin-top: 2px;
+}
+
+/* 時間ボタン群 */
+.time-row {
+  display: flex; gap: 8px; margin-bottom: 12px;
+}
+.t-btn {
+  flex: 1; padding: 13px 4px;
+  border-radius: 14px; border: 2px solid var(--mid);
+  background: var(--bg2);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 15px; font-weight: 300;
+  color: var(--sub); cursor: pointer;
+  transition: all 0.18s; letter-spacing: 0.05em;
+}
+.t-btn.sel {
+  background: var(--btn-grad);
+  border-color: transparent; color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 16px var(--btn-shadow);
+}
+.t-btn:not(.sel):active { transform: scale(0.96); background: var(--light); }
+
+/* カスタム入力 */
+.custom-row {
+  display: none; align-items: center; gap: 8px;
+  background: var(--bg); border-radius: 14px;
+  padding: 10px 16px; border: 1.5px solid var(--mid);
+  margin-bottom: 12px;
+}
+.custom-row.show { display: flex; }
+.custom-row label { font-size: 13px; color: var(--sub); white-space: nowrap; letter-spacing: 0.1em; }
+#customSec {
+  flex: 1; border: none; background: transparent;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 22px; font-weight: 300;
+  color: var(--text); text-align: right; outline: none;
+}
+
+/* モード */
+.mode-row {
+  display: flex; gap: 0; background: var(--bg);
+  border-radius: 14px; padding: 4px;
+  border: 1.5px solid var(--light); margin-bottom: 14px;
+}
+.m-btn {
+  flex: 1; padding: 10px 6px;
+  border-radius: 10px; border: none; background: transparent;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 13px; color: var(--sub); cursor: pointer;
+  transition: all 0.2s;
+}
+.m-btn.sel {
+  background: var(--card); color: var(--h2);
+  box-shadow: 0 2px 10px var(--shadow); font-weight: 700;
+}
+
+/* メインボタン */
+.start-btn {
+  width: 100%; padding: 18px;
+  border-radius: 18px; border: none;
+  background: var(--btn-grad);
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: #fff; cursor: pointer;
+  box-shadow: 0 6px 24px var(--btn-shadow);
+  letter-spacing: 0.15em; margin-bottom: 10px;
+  transition: all 0.18s; position: relative; overflow: hidden;
+}
+.start-btn::after {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg,rgba(255,255,255,0.18),transparent);
+  border-radius: 18px;
+}
+.start-btn:active { transform: scale(0.97); }
+.reset-btn {
+  width: 100%; padding: 13px;
+  border-radius: 14px; border: 2px solid var(--mid);
+  background: transparent;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 14px; color: var(--sub); cursor: pointer;
+  transition: all 0.18s; letter-spacing: 0.1em;
+}
+.reset-btn:active { background: var(--light); transform: scale(0.97); }
+
+/* iOS音声通知 */
+.audio-notice {
+  margin: 10px 16px 0;
+  background: linear-gradient(135deg, var(--light), var(--mid));
+  border-radius: 12px; padding: 10px 14px;
+  font-size: 12px; color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--mid);
+}
+.audio-notice.hidden { display: none; }
+
+/* ===== 記録画面 ===== */
+.log-page { padding: calc(env(safe-area-inset-top,0px) + 24px) 16px 90px; }
+.page-title {
+  font-size: 20px; font-weight: 700;
+  color: var(--text); margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+.page-title span { color: var(--h2); }
+
+.log-summary {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 18px;
+}
+.sum-box {
+  background: var(--card); border-radius: 16px;
+  padding: 14px 16px; border: 1px solid var(--light);
+  box-shadow: 0 2px 10px var(--shadow);
+}
+.sum-box .sl { font-size: 11px; color: var(--sub); letter-spacing: 0.2em; margin-bottom: 4px; font-family: 'Josefin Sans', sans-serif; }
+.sum-box .sv { font-family: 'Josefin Sans', sans-serif; font-size: 36px; font-weight: 600; color: var(--h2); line-height: 1; }
+.sum-box .su { font-size: 13px; color: var(--sub); }
+
+.log-section-title {
+  font-size: 12px; font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300; letter-spacing: 0.3em; color: var(--h1);
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.log-entries { display: flex; flex-direction: column; gap: 8px; }
+.log-entry {
+  background: var(--card); border-radius: 14px;
+  padding: 12px 16px; border: 1px solid var(--light);
+  display: flex; align-items: center; gap: 12px;
+  animation: fadeUp 0.3s ease;
+}
+@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.log-entry .le-date { flex: 1; font-size: 14px; color: var(--text); font-weight: 700; }
+.log-entry .le-count { font-family: 'Josefin Sans', sans-serif; font-size: 28px; font-weight: 600; color: var(--h2); }
+.log-entry .le-unit { font-size: 12px; color: var(--sub); }
+.log-entry .le-bar { width: 60px; height: 6px; background: var(--light); border-radius: 3px; overflow: hidden; }
+.log-entry .le-bar-fill { height: 100%; background: var(--btn-grad); border-radius: 3px; transition: width 0.5s; }
+
+.clear-btn {
+  margin-top: 18px; width: 100%; padding: 13px;
+  border-radius: 14px; border: 2px solid var(--mid);
+  background: transparent; font-size: 14px; color: var(--sub);
+  cursor: pointer; transition: all 0.18s;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+}
+.clear-btn:active { background: var(--light); }
+
+/* ===== 設定画面 ===== */
+.settings-page { padding: calc(env(safe-area-inset-top,0px) + 24px) 16px 90px; }
+.settings-section { margin-bottom: 24px; }
+.settings-label {
+  font-size: 11px; font-family: 'Josefin Sans', sans-serif;
+  font-weight: 300; letter-spacing: 0.35em; color: var(--h1);
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.theme-row { display: flex; gap: 10px; }
+.theme-card {
+  flex: 1; padding: 16px 8px;
+  border-radius: 16px; border: 2px solid transparent;
+  background: var(--card);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  cursor: pointer; transition: all 0.2s;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+.theme-card.active { border-color: var(--h2); box-shadow: 0 4px 16px var(--shadow); }
+.theme-card .tc-swatch {
+  width: 40px; height: 40px; border-radius: 50%;
+}
+.theme-card .tc-name { font-size: 12px; color: var(--text); font-weight: 700; }
+
+.settings-row {
+  background: var(--card); border-radius: 16px;
+  overflow: hidden; border: 1px solid var(--light);
+}
+.settings-item {
+  padding: 16px 18px; display: flex;
+  align-items: center; gap: 12px;
+  border-bottom: 1px solid var(--light);
+}
+.settings-item:last-child { border-bottom: none; }
+.si-icon { font-size: 22px; }
+.si-label { flex: 1; font-size: 15px; color: var(--text); font-weight: 400; }
+.si-val { font-size: 14px; color: var(--sub); font-family: 'Josefin Sans', sans-serif; }
+
+/* ===== ご褒美オーバーレイ ===== */
+#rewardOverlay {
+  position: fixed; inset: 0; z-index: 200;
+  display: none; align-items: center; justify-content: center;
+  flex-direction: column;
+  background: rgba(255,240,245,0.92);
+  backdrop-filter: blur(8px);
+}
+#rewardOverlay.show { display: flex; }
+.reward-content {
+  text-align: center; padding: 40px 30px;
+  background: var(--card); border-radius: 32px;
+  box-shadow: 0 12px 48px rgba(200,80,120,0.25);
+  border: 2px solid var(--mid);
+  max-width: 320px; width: 90%;
+  animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+@keyframes popIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+.reward-emoji { font-size: 64px; margin-bottom: 12px; }
+.reward-milestone {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 72px; font-weight: 600;
+  color: var(--h2); line-height: 1; margin-bottom: 4px;
+}
+.reward-unit { font-size: 18px; color: var(--sub); margin-bottom: 16px; }
+.reward-msg { font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.5; margin-bottom: 20px; }
+.reward-close {
+  width: 100%; padding: 14px;
+  border-radius: 16px; border: none;
+  background: var(--btn-grad); color: #fff;
+  font-size: 16px; font-weight: 700;
+  cursor: pointer; letter-spacing: 0.1em;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  box-shadow: 0 4px 16px var(--btn-shadow);
+}
+
+/* ===== バースト花びら ===== */
+#burstCanvas {
+  position: fixed; inset: 0; pointer-events: none; z-index: 150;
+  width: 100%; height: 100%;
+}
+
+/* スクロールバー */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--mid); border-radius: 4px; }
+</style>
+
+</head>
+<body>
+
+<!-- 背景Canvas -->
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- バーストCanvas -->
+
+<canvas id="burstCanvas"></canvas>
+
+<!-- ご褒美オーバーレイ -->
+
+<div id="rewardOverlay">
+  <div class="reward-content">
+    <div class="reward-emoji" id="rewardEmoji">🌸</div>
+    <div class="reward-milestone" id="rewardNum">100</div>
+    <div class="reward-unit">問 達成！</div>
+    <div class="reward-msg" id="rewardMsg">合格に一歩近づきました！</div>
+    <button class="reward-close" onclick="closeReward()">続ける ✦</button>
+  </div>
+</div>
+
+<!-- ===== タイマー画面 ===== -->
+
+<div id="screenTimer" class="screen active">
+  <div class="page-wrap">
+    <div class="timer-header">
+      <div class="eyebrow">Sharoushi Exam</div>
+      <h1>🌸 桜タイマー</h1>
+    </div>
+
+```
+<div class="stat-bar">
+  <div class="stat-box">
+    <div class="s-label">Today</div>
+    <div><span class="s-value" id="statToday">0</span><span class="s-unit"> 問</span></div>
+  </div>
+  <div class="stat-box">
+    <div class="s-label">Total</div>
+    <div><span class="s-value" id="statTotal">0</span><span class="s-unit"> 問</span></div>
+  </div>
+</div>
+
+<div class="timer-card">
+  <!-- リング -->
+  <div class="ring-wrap">
+    <svg viewBox="0 0 200 200">
+      <defs>
+        <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--ring1)"/>
+          <stop offset="100%" stop-color="var(--ring2)"/>
+        </linearGradient>
+      </defs>
+      <circle class="ring-bg" cx="100" cy="100" r="90"/>
+      <circle class="ring-fill" id="ringFill" cx="100" cy="100" r="90"/>
+    </svg>
+    <div class="ring-center">
+      <div id="timerNum">30</div>
+      <div class="ring-sub" id="ringLabel">SEC</div>
+    </div>
+  </div>
+
+  <!-- 時間選択 -->
+  <div class="time-row">
+    <button class="t-btn sel" onclick="setTime(30,this)">30秒</button>
+    <button class="t-btn"     onclick="setTime(180,this)">3分</button>
+    <button class="t-btn"     onclick="setTime('c',this)">カスタム</button>
+  </div>
+  <div class="custom-row" id="customRow">
+    <label>秒数</label>
+    <input id="customSec" type="number" min="5" max="3600" value="60" inputmode="numeric">
+    <label>秒</label>
+  </div>
+
+  <!-- モード -->
+  <div class="mode-row">
+    <button class="m-btn sel" id="mAuto"   onclick="setMode('auto')">🔄 集中モード（自動）</button>
+    <button class="m-btn"     id="mManual" onclick="setMode('manual')">✋ じっくりモード</button>
+  </div>
+
+  <!-- ボタン -->
+  <button class="start-btn" id="startBtn" onclick="handleStart()">▶ スタート</button>
+  <button class="reset-btn" onclick="doReset()">↺ リセット</button>
+</div>
+
+<!-- iOS音声案内 -->
+<div class="audio-notice" id="audioNotice">
+  <span>🔔</span>
+  <span>音を鳴らすには<b>消音モードをオフ</b>にしてください。スタートで音声が有効になります。</span>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ===== 記録画面 ===== -->
+
+<div id="screenLog" class="screen">
+  <div class="log-page">
+    <div class="page-title">📊 学習<span>記録</span></div>
+    <div class="log-summary">
+      <div class="sum-box"><div class="sl">Today</div><div><span class="sv" id="lToday">0</span> <span class="su">問</span></div></div>
+      <div class="sum-box"><div class="sl">Total</div><div><span class="sv" id="lTotal">0</span> <span class="su">問</span></div></div>
+    </div>
+    <div class="log-section-title">✦ 日別の記録</div>
+    <div class="log-entries" id="logEntries"></div>
+    <button class="clear-btn" onclick="clearLog()">記録をリセット</button>
+  </div>
+</div>
+
+<!-- ===== 設定画面 ===== -->
+
+<div id="screenSettings" class="screen">
+  <div class="settings-page">
+    <div class="page-title">⚙️ 設<span>定</span></div>
+
+```
+<div class="settings-section">
+  <div class="settings-label">✦ テーマカラー</div>
+  <div class="theme-row">
+    <div class="theme-card active" data-th="pink" onclick="applyTheme('pink',this)">
+      <div class="tc-swatch" style="background:linear-gradient(135deg,#ff85a1,#e8446a)"></div>
+      <div class="tc-name">🌸 桜</div>
+    </div>
+    <div class="theme-card" data-th="green" onclick="applyTheme('green',this)">
+      <div class="tc-swatch" style="background:linear-gradient(135deg,#81c784,#388e3c)"></div>
+      <div class="tc-name">🌿 若葉</div>
+    </div>
+    <div class="theme-card" data-th="blue" onclick="applyTheme('blue',this)">
+      <div class="tc-swatch" style="background:linear-gradient(135deg,#64b5f6,#1976d2)"></div>
+      <div class="tc-name">🌊 空</div>
+    </div>
+  </div>
+</div>
+
+<div class="settings-section">
+  <div class="settings-label">✦ アプリ情報</div>
+  <div class="settings-row">
+    <div class="settings-item">
+      <span class="si-icon">📱</span>
+      <span class="si-label">ホーム画面に追加</span>
+      <span class="si-val">Safari → 共有 → 追加</span>
+    </div>
+    <div class="settings-item">
+      <span class="si-icon">🔊</span>
+      <span class="si-label">音声</span>
+      <span class="si-val">Web Audio API</span>
+    </div>
+    <div class="settings-item">
+      <span class="si-icon">💾</span>
+      <span class="si-label">データ保存</span>
+      <span class="si-val">LocalStorage</span>
+    </div>
+    <div class="settings-item">
+      <span class="si-icon">🏆</span>
+      <span class="si-label">ご褒美演出</span>
+      <span class="si-val">100問ごと</span>
+    </div>
+  </div>
+</div>
+
+<div class="settings-section">
+  <div class="settings-label">✦ 音声テスト</div>
+  <div class="settings-row">
+    <div class="settings-item" onclick="testBeep()" style="cursor:pointer">
+      <span class="si-icon">🔔</span>
+      <span class="si-label">カウント音をテスト</span>
+      <span class="si-val">タップ</span>
+    </div>
+    <div class="settings-item" onclick="testAlarm()" style="cursor:pointer">
+      <span class="si-icon">🚨</span>
+      <span class="si-label">終了音をテスト</span>
+      <span class="si-val">タップ</span>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ===== ナビゲーション ===== -->
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav0" onclick="gotoScreen('timer',0)">
+    <span class="icon">⏱</span><span>タイマー</span>
+  </button>
+  <button class="nav-btn" id="nav1" onclick="gotoScreen('log',1)">
+    <span class="icon">📊</span><span>記録</span>
+  </button>
+  <button class="nav-btn" id="nav2" onclick="gotoScreen('settings',2)">
+    <span class="icon">⚙️</span><span>設定</span>
+  </button>
+</nav>
+
+<script>
+// ============================================================
+// ===== 状態管理 =====
+// ============================================================
+const CIRC = 2 * Math.PI * 90; // ≈565.5
+let total = 30, current = 30, running = false, paused = false;
+let timer = null, mode = 'auto', isCustom = false, lastBeep = -1;
+
+// ===== LocalStorage =====
+function todayKey() {
+  const d = new Date();
+  return `lr_${d.getFullYear()}_${String(d.getMonth()+1).padStart(2,'0')}_${String(d.getDate()).padStart(2,'0')}`;
+}
+function getLS(k, def) {
+  try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : def; } catch(e) { return def; }
+}
+function setLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+
+function getTodayCount() { return getLS(todayKey(), 0); }
+function getTotalCount() { return getLS('lr_total', 0); }
+function getHistory()    { return getLS('lr_history', {}); }
+
+function recordSession() {
+  const k = todayKey();
+  const today = getTodayCount() + 1;
+  const total_ = getTotalCount() + 1;
+  setLS(k, today);
+  setLS('lr_total', total_);
+  const hist = getHistory();
+  hist[k] = today;
+  setLS('lr_history', hist);
+  return { today, total: total_ };
+}
+
+// ===== テーマ =====
+function applyTheme(th, el) {
+  document.documentElement.dataset.theme = (th === 'pink') ? '' : th;
+  document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  setLS('lr_theme', th);
+}
+
+// ===== Audio (iOS完全対応版) =====
+let actx = null;
+let audioReady = false;
+
+function getCtx() {
+  if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+  return actx;
+}
+
+// iOS必須：無音バッファ再生でAudioContextをunlock
+function unlockAudio() {
+  return new Promise(resolve => {
+    const ctx = getCtx();
+    const resume = () => ctx.resume().then(() => { audioReady = true; resolve(); });
+    if (ctx.state === 'running') { audioReady = true; resolve(); return; }
+    // 無音バッファ（iOS Safariのセキュリティポリシー突破）
+    try {
+      const buf = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(0);
+      src.onended = () => resume();
+    } catch(e) { resume(); }
+    resume(); // 二重保険
+  });
+}
+
+function beep(freq, dur, vol=0.45, type='sine', delay=0) {
+  if (!audioReady) return;
+  try {
+    const ctx = getCtx();
+    if (ctx.state !== 'running') return;
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const g   = ctx.createGain();
+    osc.connect(g); g.connect(ctx.destination);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.start(t); osc.stop(t + dur);
+  } catch(e) {}
+}
+
+function playTick()  { beep(880, 0.10, 0.5, 'sine'); }
+function playAlarm() {
+  // ピピピー！ square波で鋭く
+  [0, 0.14, 0.28, 0.46].forEach((d, i) => {
+    const f = i < 3 ? 1047 : 1319;
+    const l = i < 3 ? 0.10 : 0.38;
+    beep(f, l, 0.32, 'square', d);
+  });
+}
+function testBeep()  { unlockAudio().then(playTick); }
+function testAlarm() { unlockAudio().then(playAlarm); }
+
+// ===== 画面遷移 =====
+function gotoScreen(name, idx) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
+  document.getElementById('nav' + idx).classList.add('active');
+  if (name === 'log') renderLog();
+}
+
+// ===== タイマー表示 =====
+function updateDisp() {
+  const el   = document.getElementById('timerNum');
+  const lb   = document.getElementById('ringLabel');
+  const ring = document.getElementById('ringFill');
+
+  if (total >= 60) {
+    const m = Math.floor(current/60), s = current%60;
+    el.textContent = m + ':' + String(s).padStart(2,'0');
+    lb.textContent = 'MIN';
+  } else {
+    el.textContent = current;
+    lb.textContent = 'SEC';
+  }
+
+  const pct = total > 0 ? current/total : 0;
+  ring.style.strokeDashoffset = CIRC * (1 - pct);
+
+  if (current <= 5 && current > 0 && running) {
+    el.classList.add('urgent');
+  } else {
+    el.classList.remove('urgent');
+  }
+
+  // 統計
+  const t = getTodayCount(), tt = getTotalCount();
+  document.getElementById('statToday').textContent = t;
+  document.getElementById('statTotal').textContent = tt;
+}
+
+// ===== タイマー ロジック =====
+function tick() {
+  if (current > 0) {
+    if (current <= 5 && current !== lastBeep) {
+      lastBeep = current; playTick();
+    }
+    current--;
+    updateDisp();
+  } else {
+    clearInterval(timer); timer = null; running = false;
+    document.getElementById('timerNum').classList.remove('urgent');
+    playAlarm();
+    triggerBurst();
+    const { today, total: tot } = recordSession();
+    updateDisp();
+    // 100問ご褒美チェック
+    if (today > 0 && today % 100 === 0) {
+      setTimeout(() => showReward(today), 600);
+    }
+    if (mode === 'auto') {
+      setTimeout(() => { current = total; lastBeep = -1; updateDisp(); doStart(); }, 1200);
+      document.getElementById('startBtn').textContent = '⏸ 一時停止';
+    } else {
+      paused = false;
+      document.getElementById('startBtn').textContent = '▶ スタート';
+    }
+  }
+}
+
+function doStart() {
+  if (timer) clearInterval(timer);
+  running = true; paused = false; lastBeep = -1;
+  timer = setInterval(tick, 1000);
+  document.getElementById('startBtn').textContent = '⏸ 一時停止';
+}
+
+function doPause() {
+  clearInterval(timer); timer = null;
+  running = false; paused = true;
+  document.getElementById('startBtn').textContent = '▶ 再開';
+}
+
+async function handleStart() {
+  await unlockAudio();
+  // iOS通知を隠す
+  document.getElementById('audioNotice').classList.add('hidden');
+  if (running) doPause(); else doStart();
+}
+
+function doReset() {
+  clearInterval(timer); timer = null;
+  running = false; paused = false; lastBeep = -1;
+  current = total;
+  document.getElementById('timerNum').classList.remove('urgent');
+  document.getElementById('startBtn').textContent = '▶ スタート';
+  updateDisp();
+}
+
+// ===== 時間・モード設定 =====
+function setTime(sec, btn) {
+  if (running) return;
+  document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  const cr = document.getElementById('customRow');
+  if (sec === 'c') {
+    isCustom = true; cr.classList.add('show');
+    const v = parseInt(document.getElementById('customSec').value) || 60;
+    total = v; current = v;
+  } else {
+    isCustom = false; cr.classList.remove('show');
+    total = sec; current = sec;
+  }
+  updateDisp();
+}
+
+document.getElementById('customSec').addEventListener('input', function() {
+  if (!running) {
+    const v = Math.max(5, Math.min(3600, parseInt(this.value)||30));
+    total = v; current = v; updateDisp();
+  }
+});
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('mAuto').classList.toggle('sel', m==='auto');
+  document.getElementById('mManual').classList.toggle('sel', m==='manual');
+}
+
+// ===== 記録画面 =====
+function renderLog() {
+  const today = getTodayCount(), tot = getTotalCount();
+  document.getElementById('lToday').textContent = today;
+  document.getElementById('lTotal').textContent = tot;
+
+  const hist = getHistory();
+  const keys = Object.keys(hist).sort().reverse();
+  const el = document.getElementById('logEntries');
+  const max = keys.reduce((a,k) => Math.max(a, hist[k]), 1);
+
+  if (keys.length === 0) {
+    el.innerHTML = '<div style="text-align:center;color:var(--sub);padding:20px;font-size:14px;">まだ記録がありません</div>';
+    return;
+  }
+  el.innerHTML = keys.map(k => {
+    const cnt = hist[k];
+    const parts = k.split('_');
+    const dateStr = `${parts[1]}/${parts[2]}/${parts[3]}`;
+    const pct = Math.round(cnt/max*100);
+    return `<div class="log-entry">
+      <div class="le-date">${dateStr}</div>
+      <div>
+        <span class="le-count">${cnt}</span>
+        <span class="le-unit"> 問</span>
+      </div>
+      <div class="le-bar"><div class="le-bar-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function clearLog() {
+  if (!confirm('記録を全てリセットしますか？')) return;
+  const keys = Object.keys(localStorage).filter(k => k.startsWith('lr_'));
+  keys.forEach(k => localStorage.removeItem(k));
+  renderLog(); updateDisp();
+}
+
+// ===== ご褒美演出 =====
+const REWARD_MSGS = [
+  '合格に一歩近づきました！', 'この調子で続けよう！',
+  '素晴らしい集中力です！', '努力は必ず実を結ぶ！',
+  '今日の頑張りを未来の自分が喜ぶ！', '合格への道、着実に進んでいます！',
+];
+
+function showReward(n) {
+  const msgs = REWARD_MSGS;
+  document.getElementById('rewardNum').textContent = n;
+  document.getElementById('rewardMsg').textContent = msgs[Math.floor(Math.random()*msgs.length)];
+  document.getElementById('rewardEmoji').textContent = ['🌸','🏆','✨','🎉','🌟'][Math.floor(Math.random()*5)];
+  document.getElementById('rewardOverlay').classList.add('show');
+  // 盛大なバースト
+  for (let i = 0; i < 3; i++) setTimeout(() => triggerBurst(true), i * 400);
+}
+
+function closeReward() {
+  document.getElementById('rewardOverlay').classList.remove('show');
+}
+
+// ===== Canvas：背景 & バースト（先に両方宣言） =====
+const bgCanvas    = document.getElementById('bgCanvas');
+const bgCtx       = bgCanvas.getContext('2d');
+const burstCanvas = document.getElementById('burstCanvas');
+const burstCtx    = burstCanvas.getContext('2d');
+let petals = [];
+let bursts = [];
+
+function resizeCanvas() {
+  bgCanvas.width     = window.innerWidth;
+  bgCanvas.height    = window.innerHeight;
+  burstCanvas.width  = window.innerWidth;
+  burstCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function petalColor() {
+  const th = document.documentElement.dataset.theme;
+  if (th === 'green') return ['#81c784','#a5d6a7','#c8e6c9'];
+  if (th === 'blue')  return ['#64b5f6','#90caf9','#bbdefb'];
+  return ['#ff85a1','#ffb3cc','#ffd6e7'];
+}
+
+function makePetal() {
+  return {
+    x: Math.random() * bgCanvas.width,
+    y: -20,
+    r: 5 + Math.random() * 7,
+    vx: (Math.random()-0.5)*0.8,
+    vy: 0.6 + Math.random() * 0.8,
+    rot: Math.random()*Math.PI*2,
+    vr: (Math.random()-0.5)*0.04,
+    col: petalColor()[Math.floor(Math.random()*3)],
+    alpha: 0.5 + Math.random()*0.4,
+  };
+}
+
+for (let i = 0; i < 12; i++) {
+  const p = makePetal();
+  p.y = Math.random() * window.innerHeight;
+  petals.push(p);
+}
+
+function drawPetal(ctx, p) {
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.rotate(p.rot);
+  ctx.globalAlpha = p.alpha;
+  ctx.fillStyle = p.col;
+  ctx.beginPath();
+  ctx.ellipse(0, -p.r*0.6, p.r*0.55, p.r, 0, 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function animBg() {
+  bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+  petals.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    if (p.y > bgCanvas.height + 20) Object.assign(p, makePetal());
+    drawPetal(bgCtx, p);
+  });
+  if (Math.random() < 0.02 && petals.length < 18) petals.push(makePetal());
+  requestAnimationFrame(animBg);
+}
+animBg();
+
+// ===== Canvas：バースト演出 =====
+function triggerBurst(big=false) {
+  const cx = burstCanvas.width/2, cy = burstCanvas.height/2;
+  const count = big ? 40 : 22;
+  for (let i = 0; i < count; i++) {
+    const angle = (i/count)*Math.PI*2 + Math.random()*0.3;
+    const speed = (big ? 6 : 3) + Math.random() * (big ? 8 : 5);
+    bursts.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle)*speed,
+      vy: Math.sin(angle)*speed - (big ? 2 : 1),
+      r: 4 + Math.random()*6,
+      rot: Math.random()*Math.PI*2,
+      vr: (Math.random()-0.5)*0.15,
+      col: petalColor()[Math.floor(Math.random()*3)],
+      alpha: 1, life: 1,
+    });
+  }
+}
+
+function animBurst() {
+  burstCtx.clearRect(0,0,burstCanvas.width,burstCanvas.height);
+  bursts = bursts.filter(b => b.alpha > 0.01);
+  bursts.forEach(b => {
+    b.x += b.vx; b.y += b.vy; b.vy += 0.12;
+    b.vx *= 0.98; b.rot += b.vr;
+    b.alpha -= 0.018;
+    burstCtx.save();
+    burstCtx.globalAlpha = Math.max(0, b.alpha);
+    burstCtx.translate(b.x, b.y);
+    burstCtx.rotate(b.rot);
+    burstCtx.fillStyle = b.col;
+    burstCtx.beginPath();
+    burstCtx.ellipse(0, -b.r*0.6, b.r*0.55, b.r, 0, 0, Math.PI*2);
+    burstCtx.fill();
+    burstCtx.restore();
+  });
+  requestAnimationFrame(animBurst);
+}
+animBurst();
+
+// ===== iOS検出 & touchstartアンロック =====
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+if (!isIOS) document.getElementById('audioNotice').classList.add('hidden');
+
+document.addEventListener('touchstart', function onTouch() {
+  unlockAudio();
+  document.removeEventListener('touchstart', onTouch);
+}, { passive: true });
+
+// ===== 初期化 =====
+(function init() {
+  const th = getLS('lr_theme', 'pink');
+  const thCard = document.querySelector(`.theme-card[data-th="${th}"]`);
+  applyTheme(th, thCard);
+  updateDisp();
+})();
+</script>
+
+</body>
+</html>
